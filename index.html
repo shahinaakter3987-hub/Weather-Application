@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroWeather | Live Global Data</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="material-icons-round">cloud</span>
+                <h1>AeroWeather</h1>
+            </div>
+            <div class="search-box">
+                <span class="material-icons-round search-icon">search</span>
+                <input type="text" id="location-input" placeholder="Search for a city or country..." autocomplete="off">
+                <button id="search-btn">Search</button>
+                <div class="suggestions-dropdown" id="suggestions"></div>
+            </div>
+        </header>
+
+        <main id="weather-dashboard" class="hidden">
+            <section class="current-weather glass-card">
+                <div class="location-info">
+                    <h2 id="city-name">--</h2>
+                    <p id="country-name">--</p>
+                    <p id="date-time">--</p>
+                </div>
+                <div class="weather-main">
+                    <div class="weather-icon-wrapper">
+                        <span class="material-icons-round" id="weather-icon">wb_sunny</span>
+                    </div>
+                    <div class="temp-wrapper">
+                        <h1 id="temperature">--</h1>
+                        <span class="unit">°C</span>
+                    </div>
+                    <p id="weather-description" class="weather-desc">--</p>
+                </div>
+            </section>
+
+            <section class="weather-details grid">
+                <div class="detail-card glass-card">
+                    <span class="material-icons-round detail-icon">thermostat</span>
+                    <div class="detail-info">
+                        <h3>Feels Like</h3>
+                        <p id="feels-like">--</p>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <span class="material-icons-round detail-icon">water_drop</span>
+                    <div class="detail-info">
+                        <h3>Humidity</h3>
+                        <p id="humidity">--</p>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <span class="material-icons-round detail-icon">air</span>
+                    <div class="detail-info">
+                        <h3>Wind Speed</h3>
+                        <p id="wind-speed">--</p>
+                    </div>
+                </div>
+                <div class="detail-card glass-card">
+                    <span class="material-icons-round detail-icon">compress</span>
+                    <div class="detail-info">
+                        <h3>Pressure</h3>
+                        <p id="pressure">--</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+        
+        <div id="error-message" class="hidden glass-card">
+            <span class="material-icons-round error-icon">error_outline</span>
+            <p id="error-text">Location not found.</p>
+        </div>
+    </div>
+    
+    <div class="background-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
